@@ -120,7 +120,7 @@ jobs:
           SSH="ssh -i $HOME/.ssh/deploy_key -o IdentitiesOnly=yes"
           SCP="scp -i $HOME/.ssh/deploy_key -o IdentitiesOnly=yes"
 
-          # The shared edge Caddy (Mozolas/vibek deploy/edge/) serves one site file per project.
+          # The shared edge Caddy serves one site file per project.
           sed "s/__WIKICONN_DOMAIN__/$DOMAIN/g" deploy/wikiconn.caddy > wikiconn.caddy
 
           $SSH "$SSH_USER@$SSH_HOST" 'mkdir -p wikiconn edge/config/sites'
@@ -152,7 +152,7 @@ jobs:
           rm -f Caddyfile
 
           if ! docker inspect -f '{{.State.Running}}' edge-caddy 2>/dev/null | grep -q true; then
-            echo "edge-caddy is not running; bootstrap it first (Mozolas/vibek docs/deploy.md)" >&2
+            echo "edge-caddy is not running; bootstrap it first" >&2
             exit 1
           fi
           sites=~/edge/config/sites

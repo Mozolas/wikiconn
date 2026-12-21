@@ -1,7 +1,7 @@
 # Production stack. Deployed to the server by .github/workflows/deploy.yml,
 # which writes the accompanying .env with the image tags to run.
-# HTTPS is terminated by the shared `edge` Caddy on the server (defined in Mozolas/vibek,
-# deploy/edge/); web and api join its external network under wikiconn-prefixed aliases.
+# HTTPS is terminated by the shared `edge` Caddy on the server (managed
+# outside this repo); web and api join its external network under wikiconn-prefixed aliases.
 name: wikiconn
 
 services:

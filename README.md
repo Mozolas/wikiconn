@@ -138,8 +138,7 @@ and rolls the stack on the server over SSH. That is all of
 `.github/workflows/deploy.yml`; the server needs nothing but Docker.
 
 TLS is terminated by the server's shared `edge` Caddy, which also fronts other
-projects on the same host. Its stack lives in
-[Mozolas/vibek `deploy/edge/`](https://github.com/Mozolas/vibek/tree/main/deploy/edge);
+projects on the same host and is managed outside this repo;
 this repo only ships its site file, `deploy/wikiconn.caddy`, to
 `~/edge/config/sites/` and reloads Caddy. `web` and `api` join the external `edge`
 network as `wikiconn-web` / `wikiconn-api`.
